@@ -1,0 +1,6 @@
+# dsh-quark-backup bundle patch
+# 纯新增一行，不禁用、不改名、不重配任何 shipped 行。
+# Host 行提供入口点与本机文件读写；可见面板全部在浏览器半身 client.js。
+- insert:
+    - id: dsh-quark-backup
+      name: dsh-quark-backup

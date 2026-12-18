@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Quark Drive backup",
+    "description": "Baidu-style backup for DeepSeek Harness via the official Quark Skill CLI: always backs up DSH user data (.dsh, username auto-detected, full mode), plus selectable DSH workspaces and arbitrary local folders, incrementally to cloud folders. A dedicated panel offers account authorization check, lite/full modes, dry-run and live progress, pause/resume/stop, and scheduled backups. Workspaces link by stable ID; same remote path and size are skipped.",
+    "detail": "docs/DETAIL.md"
+  }
+}
