@@ -1,6 +1,6 @@
 {
   "name": "dsh-quark-backup",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Quark Cloud Drive backup plugin for DeepSeek Harness via the official Quark Skill CLI: a dedicated panel that incrementally uploads fixed DSH user data (.dsh), selectable DSH workspaces, and arbitrary local folders directly to cloud folders.",
   "type": "module",
   "main": "./host/index.js",

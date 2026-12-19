@@ -19,7 +19,7 @@
  *
  * 所有状态落在本机 JSON 文件，原子写（tmp + rename），崩溃后可读回。
  */
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { promises as fs } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, join, resolve, sep } from 'node:path'
@@ -31,11 +31,21 @@ import { createQuarkAdapter } from './quark-cli.js'
 /* ---------------------------------------------------------------- 路径与持久化 */
 
 const LEGACY_ROOT = 'H:/DSH/space/夸克网盘/data'
+function copyLegacyData(next) {
+  for (const f of ['config.json', 'state.json', 'job.json']) {
+    const s = `${LEGACY_ROOT}/${f}`, d = `${next}/${f}`
+    if (existsSync(s) && !existsSync(d)) { try { copyFileSync(s, d) } catch {} }
+  }
+}
 function pickDataDir() {
   const env = process.env.DSH_QUARK_BACKUP_HOME
   if (env && String(env).trim()) return String(env).trim().replace(/\\/g, '/')
-  if (existsSync(LEGACY_ROOT)) return LEGACY_ROOT
-  return join(homedir(), '.dsh', 'quark-backup').replace(/\\/g, '/')
+  const next = join(homedir(), '.dsh', 'quark-backup').replace(/\\/g, '/')
+  if (!existsSync(`${next}/config.json`) && existsSync(LEGACY_ROOT)) {
+    mkdirSync(next, { recursive: true })
+    copyLegacyData(next)
+  }
+  return next
 }
 export const DATA_DIR = pickDataDir()
 const CONFIG_FILE = `${DATA_DIR}/config.json`
